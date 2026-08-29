@@ -158,7 +158,7 @@ export const todoSlice = createSlice({
             })
             .addCase(delTodos.fulfilled, (state, action) => {
                 state.loading = false
-                state.todos = state.todos.filter(item => item._id !== action.payload)
+                state.todos = state.todos.filter(item => item.id !== action.payload)
             })
             .addCase(delTodos.rejected, (state, action) => {
                 state.loading = false
@@ -170,7 +170,7 @@ export const todoSlice = createSlice({
             })
             .addCase(editTodos.fulfilled, (state, action) => {
                 state.loading = false
-                const index = state.todos.findIndex(item => item._id === action.payload._id)
+                const index = state.todos.findIndex(item => item.id === action.payload.id)
                 state.todos[index] = action.payload
             })
             .addCase(editTodos.rejected, (state, action) => {

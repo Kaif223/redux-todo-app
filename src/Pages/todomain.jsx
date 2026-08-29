@@ -67,7 +67,7 @@ const Todomain = () => {
         }
         dispatch(
             editTodos({
-                id: item._id,
+                id: item.id,
                 todoData: updateData
             })
         )
@@ -160,7 +160,7 @@ const Todomain = () => {
                                 <ul id="listItems">
                                     {todos.map((item, index) => (
                                         // <li key={index} onClick={() => handleToggle(item.id)}>
-                                        <li key={item._id} onClick={() => handleToggle(item)}>
+                                        <li key={item.id} onClick={() => handleToggle(item)}>
                                             <p>{item.userName}</p>
                                             <p>{item.userMail}</p>
                                             <p>{item.userNumber}</p>
@@ -170,14 +170,14 @@ const Todomain = () => {
                                                 className='edit-btn'
                                                 onClick={(e) => {
                                                     e.stopPropagation()
-                                                    handleEdit(item._id)
+                                                    handleEdit(item.id)
                                                 }}
                                             >✏️</button>
                                             <button
                                                 type='submit'
                                                 onClick={(e) => {
                                                     e.stopPropagation()
-                                                    handleDelete(item._id)
+                                                    handleDelete(item.id)
                                                 }}
                                                 className='delete-btn secondary'
                                             >🗑️</button>

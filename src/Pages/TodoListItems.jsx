@@ -20,7 +20,7 @@ const TodoListItems = () => {
     useEffect(() => {
         if (id) {
             const todo = todosItems.find(
-                item => item._id === id
+                item => item.id === Number(id)
             )
             if (todo) {
                 setitemField(todo.userName)
